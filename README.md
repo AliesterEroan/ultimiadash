@@ -20,6 +20,7 @@
 - [⚠️ Limitations](#-limitations)
 - [🔒 Privacy](#-privacy)
 - [📜 License](#-license)
+- [📧 Contact](#-contact)
 
 ---
 
@@ -128,6 +129,11 @@ Ultimiadash is proprietary software — see [LICENSE](LICENSE) for the full term
 **Copyright © 2026 AliesterEroan. All rights reserved.**
 
 Personal, non-commercial use only. SoulWorker and all game assets belong to their respective owners.
+
+## 📧 Contact
+
+- GitHub: [AliesterEroan/ultimiadash](https://github.com/AliesterEroan/ultimiadash)
+- Issues: [Create an issue](https://github.com/AliesterEroan/ultimiadash/issues)
 
 ---
 
