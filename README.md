@@ -6,7 +6,7 @@
 
 **Admin dashboard for the Ultimia SoulWorker server emulator — accounts, characters, items, live stats, config, wallpapers.**
 
-> Part of the **Ultimia** suite: `../launcher` (player app), `../server` (the emulator it manages), `../reference` (protocol references), `../../Ultimia-sniff` (packet recon tool).
+> Part of the **[Ultimia](https://github.com/AliesterEroan) suite**: [ultimia-launcher](https://github.com/AliesterEroan/ultimia-launcher) · [ultimia-server](https://github.com/AliesterEroan/ultimia-server) · [ultimia-sniff](https://github.com/AliesterEroan/ultimia-sniff) — four apps for running SoulWorker locally.
 
 ---
 
