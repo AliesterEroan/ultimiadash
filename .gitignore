@@ -1,0 +1,29 @@
+# Rust build output
+target/
+
+# Logs
+*.log
+
+# Local runtime data / config — never commit
+run/
+data/*.db
+*.db
+*.db-wal
+*.db-shm
+ultimia.json
+.env*
+
+# Game kit source data — large binaries, not project source
+kit/
+*.zip
+
+# Node tooling (if added later)
+node_modules/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# NOTE: assets/ (wallpapers served at runtime), icons/ and capabilities/
+# are intentionally TRACKED — do not ignore them.

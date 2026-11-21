@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ULTIMIADASH</title>
+<link rel="icon" href="/assets/img/icon.png">
+<style>
+@font-face{font-family:'Chakra Petch';font-weight:700;src:url('/assets/fonts/chakra-petch-700.woff2') format('woff2')}
+@font-face{font-family:'Rajdhani';font-weight:600;src:url('/assets/fonts/rajdhani-600.woff2') format('woff2')}
+@font-face{font-family:'Rajdhani';font-weight:700;src:url('/assets/fonts/rajdhani-700.woff2') format('woff2')}
+@font-face{font-family:'Teko';font-weight:700;src:url('/assets/fonts/teko-700.woff2') format('woff2')}
+:root{
+  --bg:#161009; --bg2:#1d140d; --panel:#241a12; --panel2:#1c130c;
+  --line:#3d2c1e; --line2:#54402a;
+  --txt:#f2e7d5; --dim:#ab9377;
+  --org:#ff8a1e; --org2:#ffbe6e; --red:#ff4d3d; --amber:#ffc24d;
+  --ok:#8fd18f; --bad:#ff6a5e;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:13px/1.45 'Rajdhani',ui-monospace,Consolas,monospace;overflow-x:hidden}
+header{position:relative;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg));box-shadow:0 1px 0 rgba(255,138,30,.08),0 10px 30px rgba(0,0,0,.35)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .bicon{width:26px;height:26px;flex:none;object-fit:contain}
+.wordmark{font-family:'Chakra Petch';font-size:17px;font-weight:700;letter-spacing:2.5px;line-height:1;white-space:nowrap;
+  background:linear-gradient(90deg,#fff 10%,var(--org2) 55%,var(--red) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-family:'Teko';font-size:12px;color:var(--dim);letter-spacing:2.5px;white-space:nowrap}
+.sub b{color:var(--org2);font-weight:700}
+.hero{position:relative;height:220px;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;opacity:.55;transition:opacity .6s ease}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(22,16,9,.75) 40%,rgba(22,16,9,.15) 75%),linear-gradient(0deg,var(--bg),transparent 45%);pointer-events:none}
+.hero-in{position:absolute;left:26px;bottom:16px;z-index:2;display:flex;align-items:center;gap:12px}
+.hero .wordmark{font-size:22px;letter-spacing:4px}
+.hero .sub{font-size:13px;letter-spacing:3px}
+@keyframes pl{50%{opacity:.4}}
+/* controls — sit inside the hero banner, same baseline as the title */
+.controls{position:absolute;right:26px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;z-index:2}
+.btnrow{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border-radius:6px;border:1px solid var(--line2);background:var(--panel);color:var(--txt);font-family:'Chakra Petch';font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--org);color:#fff;transform:translateY(-1px);box-shadow:0 4px 14px rgba(255,138,30,.18)}
+.btn:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
+.btn.start{background:linear-gradient(135deg,#b45309,#7c2d12);border-color:var(--org);color:#fde68a}
+.btn.stop{background:linear-gradient(135deg,#7f1d1d,#450a0a);border-color:var(--red);color:#fecaca}
+.btn.restart{background:linear-gradient(135deg,#78350f,#3f1d05);border-color:var(--amber);color:#fde68a}
+.btn.small{padding:4px 9px;font-size:10px}
+.btn svg{width:12px;height:12px;fill:currentColor}
+/* wallpaper vault */
+.walltools{display:flex;gap:6px;align-items:center;height:30px;padding:0 10px;border:1px solid var(--line2);border-radius:6px;background:var(--panel);flex-shrink:0}
+.wcount{font-family:'Chakra Petch';font-size:10px;font-weight:700;letter-spacing:1px;color:var(--dim);white-space:nowrap}
+.wallgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+details.wpgroup{border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow:hidden}
+details.wpgroup summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;font-family:'Chakra Petch';font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--org2);user-select:none}
+details.wpgroup summary::-webkit-details-marker{display:none}
+details.wpgroup summary::before{content:'▸';transition:transform .15s;color:var(--dim)}
+details.wpgroup[open] summary::before{transform:rotate(90deg)}
+details.wpgroup summary:hover{background:rgba(255,138,30,.05)}
+details.wpgroup .wpres{color:var(--dim);font-weight:400;letter-spacing:.5px}
+details.wpgroup .wptag{margin-left:auto;font-size:9px;letter-spacing:1px;color:#6b5b45;border:1px solid var(--line2);border-radius:4px;padding:2px 6px}
+details.wpgroup .wpbody{padding:12px;border-top:1px solid var(--line)}
+.wallgrid figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);cursor:pointer;transition:.2s}
+.wallgrid img{width:100%;height:130px;object-fit:cover;display:block}
+.wallgrid figcaption{padding:7px 10px;font-family:'Chakra Petch';font-size:10px;letter-spacing:1.5px;color:var(--dim)}
+.wallgrid figure:hover{border-color:var(--org);transform:translateY(-3px);box-shadow:0 8px 22px rgba(255,138,30,.2)}
+.wallgrid figure.on{border-color:var(--org);box-shadow:0 0 0 1px var(--org),0 8px 22px rgba(255,138,30,.25)}
+.wallgrid figure.cust{border-color:#6b4218}
+.wallgrid figure.cust figcaption{color:var(--org2)}
+.wallgrid figure{position:relative}
+#wallGrid.managing figure{cursor:crosshair}
+#wallGrid.managing figure::after{content:'';position:absolute;inset:0;border:2px solid transparent;border-radius:8px;pointer-events:none;transition:.12s}
+#wallGrid.managing figure.sel::after{border-color:var(--org);box-shadow:inset 0 0 0 999px rgba(255,138,30,.18)}
+#wallGrid.managing figure.sel figcaption::before{content:'✓ '}
+/* nav */
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:0 18px;background:var(--bg2);border-bottom:1px solid var(--line)}
+nav button{background:none;border:1px solid transparent;border-bottom:none;color:var(--dim);padding:12px 20px;cursor:pointer;font-family:'Chakra Petch';font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;transition:.15s}
+nav button:hover{color:var(--org2);background:rgba(255,138,30,.05)}
+nav button.active{color:#fff;border-color:var(--line2);background:linear-gradient(180deg,var(--panel),var(--panel2));clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px);box-shadow:inset 0 2px 0 var(--org)}
+nav button svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:7px;opacity:.85}
+main{padding:16px 18px}
+section{display:none}
+section.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.card{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:8px;padding:12px 14px;position:relative;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.cardic{width:15px;height:15px;display:block;margin-bottom:8px;color:var(--org2)}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--org),var(--red),var(--amber))}
+.card .n{font-family:'Teko';font-size:30px;font-weight:700;color:#fff;line-height:1}
+.card .l{color:var(--dim);font-size:10px;text-transform:uppercase;letter-spacing:1px;font-family:'Chakra Petch'}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:16px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);font-size:12px}
+th{color:var(--org2);font-weight:600;text-transform:uppercase;font-size:10px;letter-spacing:1px;background:linear-gradient(180deg,#2c1f13,#221810);font-family:'Chakra Petch'}
+tr:hover td{background:#2e2115}
+.tag{display:inline-block;padding:1px 8px;border-radius:4px;background:#3a2410;color:var(--org2);font-size:10px;border:1px solid #6b4218}
+.lv{color:var(--org2);font-weight:700}
+.cls{display:inline-flex;align-items:center;gap:7px}
+.cls img{width:24px;height:24px;border-radius:5px;border:1px solid var(--line2);object-fit:cover;flex:none}
+.cls .cname{font-size:10px;color:var(--dim);font-family:'Chakra Petch';letter-spacing:.5px}
+.act{white-space:nowrap}
+.act button{margin-right:4px}
+pre.log{background:#120c07;border:1px solid var(--line);border-radius:8px;padding:12px;height:440px;overflow:auto;white-space:pre-wrap;word-break:break-all;font-size:11px;color:#c9b49a}
+/* activity cards */
+#actCards{margin-top:14px}
+#actCards .card{min-width:0}
+#actCards .card .n{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* help page */
+.helpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.helpcard{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:8px;padding:16px 18px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.helpcard .ht{display:flex;align-items:center;gap:9px;font-family:'Chakra Petch';font-size:12px;font-weight:700;letter-spacing:2px;color:var(--org2);margin-bottom:10px}
+.helpcard .ht svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.helpcard ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:6px}
+.helpcard li{font-size:12px;color:#c9b49a;line-height:1.5}
+.helpcard li b{color:var(--txt)}
+.helpcard code{background:#0d0805;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:11px;color:var(--org2)}
+.helpcmd{background:#0d0805;border:1px solid var(--line);border-left:3px solid var(--org);border-radius:6px;padding:10px 14px;margin:8px 0;font-family:'JetBrains Mono',Consolas,monospace;font-size:12px;color:#fdba74;line-height:1.6;white-space:pre-wrap}
+.actfeed{grid-column:1/-1;display:flex;flex-direction:column;gap:5px;padding:12px 14px}
+.actfeed .al{display:flex;gap:10px;font-size:11px;color:#c9b49a;align-items:baseline}
+.actfeed .al .t{color:#6b5b45;font-size:10px;flex-shrink:0}
+.actfeed .al.ok{color:#4ade80}
+.actfeed .al.err{color:#f87171}
+.actfeed .al.cmd{color:#fdba74}
+.actfeed .empty{color:#6b5b45;font-size:11px}
+.cfg{display:grid;grid-template-columns:280px 1fr;gap:8px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;max-width:760px;margin:14px auto}
+.cfgroup{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:12px;font-family:'Chakra Petch';font-size:11px;font-weight:700;letter-spacing:2.5px;color:var(--org2)}
+.cfgroup:first-child{margin-top:2px}
+.cfgroup::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.cfg label{color:var(--txt);font-family:'Chakra Petch';font-size:11px;font-weight:700;letter-spacing:.5px}
+.cfg .ckey{color:#6b5b45;font-family:'JetBrains Mono',Consolas,monospace;font-size:10px;font-weight:400;margin-top:2px}
+.cfg .chint{color:var(--dim);font-size:10px;font-weight:400;line-height:1.4;margin-top:3px}
+.cfg input{background:#1a120a;border:1px solid var(--line);color:var(--txt);padding:6px 8px;border-radius:6px;font:inherit;width:100%}
+.cfg input:focus{outline:none;border-color:var(--org)}
+.cfg button{grid-column:1/-1;background:linear-gradient(135deg,var(--org),var(--red));color:#fff;border:none;padding:10px;border-radius:6px;font-family:'Chakra Petch';font-weight:700;letter-spacing:1.5px;cursor:pointer;transition:.15s}
+.cfg button:hover{filter:brightness(1.15)}
+.cfg .note{grid-column:1/-1;margin-top:6px}
+.note{color:var(--dim);font-size:11px;margin-top:8px}
+.empty{color:var(--dim);padding:20px;text-align:center}
+/* grouped account → character → rows */
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:14px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.ghead{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(180deg,#2c1f13,#221810);border-bottom:1px solid var(--line);font-family:'Chakra Petch'}
+.ghead .aname{font-weight:700;font-size:13px;letter-spacing:1px;color:#fff}
+.ghead .asub{color:var(--dim);font-size:10px;font-family:'Chakra Petch';letter-spacing:1px;text-transform:uppercase}
+.cblock{border-top:1px solid var(--line)}
+.cblock:first-of-type{border-top:none}
+.chead{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 20px;background:#1d130b;font-size:12px}
+.chead .cname{font-weight:700;color:var(--org2)}
+.chead .cmeta{color:var(--dim);font-size:10px;font-family:'Chakra Petch';letter-spacing:.5px}
+.chead .ccount{margin-left:auto}
+.cblock table{margin:0;border:none;box-shadow:none;border-radius:0}
+.cblock tr:last-child td{border-bottom:none}
+.cblock td{padding:6px 10px 6px 34px}
+.cblock th{padding-left:34px}
+.cblock .tw{display:inline-block;width:0;height:0;flex:none;border-left:6px solid var(--org2);border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+.cblock.open .tw{transform:rotate(90deg)}
+.cbody{display:none}
+.cblock.open .cbody{display:block}
+.tbltools{display:flex;gap:8px;margin-bottom:10px;align-items:center}
+.tbltools input{flex:1;max-width:340px;background:#1a120a;border:1px solid var(--line2);color:var(--txt);padding:7px 12px;border-radius:6px;font:inherit;font-size:12px;font-family:'Chakra Petch'}
+.tbltools input:focus{outline:none;border-color:var(--org);box-shadow:0 0 0 2px rgba(255,138,30,.15)}
+.tbltools .tiny{padding:5px 10px;font-size:10px}
+.statusbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:6px;border:1px solid var(--line2);background:linear-gradient(160deg,var(--panel),var(--panel2));font-family:'Chakra Petch';font-size:11px;font-weight:700;letter-spacing:1px;color:var(--dim)}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--bad);box-shadow:0 0 8px rgba(255,106,94,.6)}
+.chip .dot.on{background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pl 1.6s infinite}
+.chip b{color:var(--txt)}
+.chip .v{color:var(--org2)}
+.chip.copy{cursor:pointer;transition:.15s;user-select:none}
+.chip.copy:hover{border-color:var(--org);color:var(--org2)}
+.chip.copy.copied{border-color:var(--ok);color:var(--ok)}
+.hero-status{margin:0;font-size:11px;color:var(--dim);white-space:nowrap;text-align:left}
+.livetag{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-family:'Chakra Petch';font-size:11px;font-weight:700;letter-spacing:2px;color:var(--ok)}
+.livetag::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pl 1.6s infinite}
+.livetag.off{color:var(--bad)}
+.livetag.off::before{background:var(--bad);box-shadow:0 0 10px var(--bad);animation:none}
+.char-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+/* modal */
+.modal-bg{position:fixed;inset:0;background:rgba(5,4,2,.7);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:50}
+.modal-bg.show{display:flex}
+.modal{width:340px;background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line2);border-top:3px solid var(--org);border-radius:10px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.modal-title{font-family:'Chakra Petch';font-size:13px;font-weight:700;letter-spacing:1.5px;color:var(--org2);margin-bottom:14px;text-transform:uppercase}
+.modal label{display:block;color:var(--dim);font-family:'Chakra Petch';font-size:10px;letter-spacing:1px;margin:10px 0 4px;text-transform:uppercase}
+.modal input{width:100%;background:#1a120a;border:1px solid var(--line2);color:var(--txt);padding:8px 10px;border-radius:6px;font:inherit;font-size:14px}
+.modal input:focus{outline:none;border-color:var(--org);box-shadow:0 0 0 2px rgba(255,138,30,.15)}
+.modal-btns{display:flex;gap:8px;margin-top:16px;justify-content:flex-end}
+.modal-btns button{padding:8px 20px;border-radius:6px;border:1px solid var(--line2);background:var(--panel);color:var(--txt);font-family:'Chakra Petch';font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer}
+.modal-btns .ok{background:linear-gradient(135deg,var(--org),var(--red));border:none;color:#fff}
+.modal-btns .ok:hover{filter:brightness(1.15)}
+.modal-btns button:disabled{opacity:.5;cursor:default}
+/* toasts — transient ok/err/info notices, bottom-right, click to dismiss */
+.toasts{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:8px;max-width:380px;pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:flex-start;gap:9px;padding:11px 14px;border-radius:8px;border:1px solid var(--line2);border-left:3px solid var(--org);
+  background:linear-gradient(160deg,var(--panel),var(--panel2));color:var(--txt);font-size:12px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer;animation:toastin .22s ease}
+.toast.ok{border-left-color:var(--ok)}
+.toast.err{border-left-color:var(--bad)}
+.toast .tmsg{flex:1;word-break:break-word}
+.toast .tx{color:var(--dim);font-family:'Chakra Petch';font-size:11px;flex:none}
+.toast.out{opacity:0;transform:translateX(12px);transition:.25s ease}
+@keyframes toastin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+/* credits */
+.credits{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start;--cls:#ff8a1e}
+.credits .panel{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:10px;padding:22px;height:480px;display:flex;flex-direction:column;position:relative;overflow:hidden;isolation:isolate}
+.credits .panel::before{content:'';position:absolute;top:-52px;right:-52px;width:140px;height:140px;border-radius:50%;z-index:-1;pointer-events:none;
+  border:1px dashed color-mix(in srgb,var(--cls) 45%,transparent);
+  box-shadow:0 0 26px color-mix(in srgb,var(--cls) 16%,transparent),inset 0 0 26px color-mix(in srgb,var(--cls) 12%,transparent);
+  animation:spin 32s linear infinite;transition:border-color .6s,box-shadow .6s}
+.credits .panel::after{content:'';position:absolute;top:-30px;right:-30px;width:96px;height:96px;border-radius:50%;z-index:-1;pointer-events:none;
+  border:1px solid color-mix(in srgb,var(--cls) 22%,transparent);transition:border-color .6s}
+.credits .panel .spacer{flex:1}
+.credits h2{font-family:'Chakra Petch';font-size:15px;letter-spacing:2px;color:var(--cls,#ff8a1e);margin:0 0 14px;text-transform:uppercase;transition:color .6s ease}
+.credits p{color:var(--txt);font-size:14px;line-height:1.7;margin:8px 0}
+.credits .dim{color:var(--dim);font-size:12px}
+.credits a{color:var(--cls,#ff8a1e);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--cls,#ff8a1e) 40%,transparent);transition:color .3s,border-color .3s}
+.credits a:hover{color:#fff;border-color:var(--cls,#ff8a1e)}
+.credit-name{font-family:'Chakra Petch';font-size:22px;font-weight:700;letter-spacing:2px;
+  background:linear-gradient(90deg,#fff,var(--cls,#ff8a1e),var(--red),#fff);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 5s linear infinite}
+@keyframes sheen{to{background-position:-220% 0}}
+.rule{position:relative;height:1px;margin:16px 0;background:linear-gradient(90deg,color-mix(in srgb,var(--cls,#ff8a1e) 70%,transparent),transparent);transition:background .6s}
+.rule::after{content:'';position:absolute;left:0;top:-1px;width:56px;height:3px;border-radius:2px;background:var(--cls,#ff8a1e);
+  box-shadow:0 0 12px color-mix(in srgb,var(--cls,#ff8a1e) 80%,transparent);animation:sweep 4.5s ease-in-out infinite;transition:background .6s}
+@keyframes sweep{0%,100%{transform:translateX(0);opacity:.95}50%{transform:translateX(200px);opacity:.45}}
+.gh{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:8px 14px;border:1px solid color-mix(in srgb,var(--cls,#ff8a1e) 45%,transparent);border-radius:8px;
+  color:var(--cls,#ff8a1e);font-family:'Chakra Petch';font-size:12px;font-weight:700;letter-spacing:1px;text-decoration:none;
+  transition:all .3s ease}
+.gh:hover{background:color-mix(in srgb,var(--cls,#ff8a1e) 14%,transparent);color:#fff;border-color:var(--cls,#ff8a1e);
+  box-shadow:0 0 20px color-mix(in srgb,var(--cls,#ff8a1e) 30%,transparent)}
+.ember{position:absolute;bottom:-8px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--cls,#ff8a1e) 80%,#fff),transparent 70%);
+  filter:blur(2px);opacity:0;animation:rise 7s linear infinite}
+.e1{left:16%;width:5px;height:5px;animation-delay:0s}
+.e2{left:52%;width:4px;height:4px;animation-delay:2.6s}
+.e3{left:80%;width:6px;height:6px;animation-delay:5.1s}
+@keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.75}85%{opacity:.35}100%{transform:translateY(-440px);opacity:0}}
+.stage{position:relative;height:480px;border-radius:10px;overflow:hidden;border:1px solid var(--line);
+  background:
+    linear-gradient(115deg,transparent 42%,color-mix(in srgb,var(--cls,#ff8a1e) 16%,transparent) 42.5%,transparent 43%),
+    linear-gradient(25deg,transparent 58%,color-mix(in srgb,var(--cls,#ff8a1e) 10%,transparent) 58.5%,transparent 59%),
+    repeating-linear-gradient(0deg,transparent 0 46px,color-mix(in srgb,var(--cls,#ff8a1e) 9%,transparent) 46px 47px),
+    repeating-linear-gradient(90deg,transparent 0 46px,color-mix(in srgb,var(--cls,#ff8a1e) 9%,transparent) 46px 47px),
+    radial-gradient(420px 320px at 50% 78%,color-mix(in srgb,var(--cls,#ff8a1e) 26%,transparent),transparent 68%),
+    radial-gradient(900px 500px at 50% -10%,color-mix(in srgb,var(--cls,#ff8a1e) 12%,transparent),transparent 60%),
+    var(--panel2);
+  transition:background .8s ease}
+.stage::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    conic-gradient(from 210deg at 88% 12%,transparent 0 62deg,color-mix(in srgb,var(--cls,#ff8a1e) 20%,transparent) 62deg 66deg,transparent 66deg 140deg,color-mix(in srgb,var(--cls,#ff8a1e) 14%,transparent) 140deg 144deg,transparent 144deg),
+    conic-gradient(from 30deg at 8% 88%,transparent 0 40deg,color-mix(in srgb,var(--cls,#ff8a1e) 16%,transparent) 40deg 44deg,transparent 44deg 160deg,color-mix(in srgb,var(--cls,#ff8a1e) 10%,transparent) 160deg 164deg,transparent 164deg)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;opacity:0;transition:opacity .7s ease;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+.stage img.on{opacity:1}
+/* soul halo ring + orb behind the chibi */
+.halo{position:absolute;left:50%;top:60%;width:360px;height:360px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  border:2px solid color-mix(in srgb,var(--cls,#ff8a1e) 40%,transparent);
+  box-shadow:0 0 45px color-mix(in srgb,var(--cls,#ff8a1e) 30%,transparent),inset 0 0 45px color-mix(in srgb,var(--cls,#ff8a1e) 22%,transparent);
+  animation:spinT 26s linear infinite}
+.halo::before{content:'';position:absolute;inset:14px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--cls,#ff8a1e) 55%,transparent);animation:spin 18s linear infinite reverse}
+.halo::after{content:'';position:absolute;inset:-16px;border-radius:50%;border:1px solid color-mix(in srgb,var(--cls,#ff8a1e) 18%,transparent)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinT{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.orb{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);width:90px;height:26px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse,color-mix(in srgb,var(--cls,#ff8a1e) 55%,transparent),transparent 70%);
+  filter:blur(6px)}
+.stage .who{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(0deg,rgba(5,4,2,.85),transparent);font-family:'Chakra Petch';font-size:13px;font-weight:700;letter-spacing:3px;color:var(--cls,#ff8a1e);text-align:center;text-transform:uppercase;text-shadow:0 0 14px color-mix(in srgb,var(--cls,#ff8a1e) 60%,transparent);transition:color .6s ease}
+.btn.gm-on{background:linear-gradient(135deg,#166534,#14532d);border-color:#22c55e;color:#bbf7d0}
+@media(max-width:900px){.credits{grid-template-columns:1fr}.stage{height:340px}}
+/* boot splash — covers the app until server + data + fonts are ready (same visual language as Ultimia Sniff) */
+.boot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:radial-gradient(ellipse at 50% 38%,#241a12 0%,var(--bg) 72%);transition:opacity .4s ease}
+.boot.gone{opacity:0;pointer-events:none}
+.boot-card{display:flex;flex-direction:column;align-items:center;gap:12px;padding:40px 56px;text-align:center}
+.boot-mark{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 6px 22px rgba(255,138,30,.35));animation:bfloat 2.4s ease-in-out infinite}
+@keyframes bfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.boot-word{font-family:'Chakra Petch';font-size:26px;font-weight:700;letter-spacing:5px;background:linear-gradient(90deg,#fff 10%,var(--org2) 55%,var(--red) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.boot-tag{font-family:'Teko';font-size:13px;color:var(--dim);letter-spacing:4px;margin-top:-6px}
+.boot-bar{position:relative;width:220px;height:3px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:6px}
+.boot-bar i{position:absolute;top:0;bottom:0;left:0;width:8%;border-radius:2px;background:linear-gradient(90deg,var(--org),var(--red));transition:width .4s ease}
+.boot-msg{font-family:'Chakra Petch';font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;min-height:18px;max-width:360px}
+.boot-err{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:6px}
+.boot-err[hidden]{display:none}
+.boot-err-title{font-family:'Chakra Petch';font-size:14px;font-weight:700;letter-spacing:1px;color:var(--bad)}
+.boot-err-detail{font-size:12px;color:var(--dim);max-width:340px;word-break:break-word}
+/* ===== Midnight theme (cool) — opt-in via data-theme="launcher" on <html>.
+   The legacy warm palette above is untouched; this remaps the tokens plus the
+   few standalone warm literals. Layout, fonts and spacing are unchanged. ===== */
+[data-theme="launcher"]{
+  --bg:#05070b; --bg2:#0c0d12; --panel:#0c101a; --panel2:#0b0f18;
+  --line:#232b3a; --line2:#2b3548;
+  --txt:#e2e8f0; --dim:#94a3b8;
+  --org:#f97316; --org2:#fb923c; --red:#ef4444; --amber:#f59e0b;
+  --ok:#34d399; --bad:#f87171;
+}
+[data-theme="launcher"] .hero::after{background:linear-gradient(90deg,var(--bg) 0%,rgba(5,7,11,.75) 40%,rgba(5,7,11,.15) 75%),linear-gradient(0deg,var(--bg),transparent 45%)}
+[data-theme="launcher"] .modal-bg{background:rgba(3,5,9,.72)}
+[data-theme="launcher"] .stage .who{background:linear-gradient(0deg,rgba(3,5,9,.85),transparent)}
+[data-theme="launcher"] .boot{background:radial-gradient(ellipse at 50% 38%,#0c101a 0%,var(--bg) 72%)}
+[data-theme="launcher"] th,[data-theme="launcher"] .ghead{background:linear-gradient(180deg,#131a2a,#0e1420)}
+[data-theme="launcher"] tr:hover td{background:#161d2e}
+[data-theme="launcher"] .chead{background:#0e1420}
+[data-theme="launcher"] .tag{background:#131a2a;border-color:#2b3548}
+[data-theme="launcher"] .wallgrid figure.cust{border-color:#2b3548}
+[data-theme="launcher"] pre.log{background:#080b12;color:#9aa7b8}
+[data-theme="launcher"] .helpcard code,[data-theme="launcher"] .helpcmd{background:#080b12}
+[data-theme="launcher"] .cfg input,[data-theme="launcher"] .tbltools input,[data-theme="launcher"] .modal input{background:#101524}
+[data-theme="launcher"] .helpcard li,[data-theme="launcher"] .actfeed .al{color:#9aa7b8}
+[data-theme="launcher"] .actfeed .al .t,[data-theme="launcher"] .actfeed .empty,[data-theme="launcher"] .cfg .ckey,[data-theme="launcher"] details.wpgroup .wptag{color:#64748b}
+[data-theme="launcher"] .helpcmd,[data-theme="launcher"] .actfeed .al.cmd{color:#fb923c}
+[data-theme="launcher"] .btn.start{background:linear-gradient(135deg,#ea580c,#9a3412);color:#ffedd5}
+[data-theme="launcher"] .btn.restart{background:linear-gradient(135deg,#b45309,#78350f)}
+[data-theme="launcher"] header{box-shadow:0 1px 0 rgba(249,115,22,.08),0 10px 30px rgba(0,0,0,.35)}
+[data-theme="launcher"] .btn:hover{box-shadow:0 4px 14px rgba(249,115,22,.18)}
+[data-theme="launcher"] details.wpgroup summary:hover,[data-theme="launcher"] nav button:hover{background:rgba(249,115,22,.05)}
+[data-theme="launcher"] .wallgrid figure:hover{box-shadow:0 8px 22px rgba(249,115,22,.2)}
+[data-theme="launcher"] .wallgrid figure.on{box-shadow:0 0 0 1px var(--org),0 8px 22px rgba(249,115,22,.25)}
+[data-theme="launcher"] #wallGrid.managing figure.sel::after{box-shadow:inset 0 0 0 999px rgba(249,115,22,.18)}
+[data-theme="launcher"] .tbltools input:focus,[data-theme="launcher"] .modal input:focus{box-shadow:0 0 0 2px rgba(249,115,22,.15)}
+[data-theme="launcher"] .boot-mark{filter:drop-shadow(0 6px 22px rgba(249,115,22,.35))}
+[data-theme="launcher"] .chip .dot{box-shadow:0 0 8px rgba(248,113,113,.6)}
+/* Appearance picker — lives on the Config page, same visual language as the tabs */
+/* Appearance picker (Config page). Each card previews its own fixed palette so
+   the inactive theme is still visible before you commit to it. */
+.themepick{max-width:760px;margin:14px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+.tp-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tp-head b{font-family:'Chakra Petch';font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--txt)}
+.tp-head .note{margin:0}
+.tp-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.tp-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:10px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;cursor:pointer;text-align:left;font:inherit;color:var(--txt);transition:.15s}
+.tp-card:hover{border-color:var(--line2);transform:translateY(-1px)}
+.tp-card[aria-checked="true"]{border-color:var(--org);box-shadow:0 0 0 1px var(--org),0 6px 18px rgba(0,0,0,.3)}
+.tp-card:focus-visible{outline:2px solid var(--org2);outline-offset:2px}
+.tp-prev{display:block;height:88px;border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,.07)}
+.tp-bar{display:flex;align-items:center;gap:4px;height:16px;padding:0 6px}
+.tp-bar i{display:block;width:15px;height:3px;border-radius:2px}
+.tp-dot{width:5px!important;height:5px!important;border-radius:50%!important;margin-right:2px}
+.tp-body{display:flex;gap:6px;padding:7px 6px}
+.tp-panel{flex:1;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:4px}
+.tp-side{width:34%;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:4px}
+.tp-panel i,.tp-side i{display:block;height:3px;border-radius:2px}
+.tp-btn{display:block;height:10px;border-radius:3px;margin-top:auto}
+.tp-meta b{display:block;font-family:'Chakra Petch';font-size:12px;font-weight:700;letter-spacing:1px}
+.tp-meta i{display:block;font-style:normal;font-size:10px;color:var(--dim);line-height:1.45;margin-top:2px}
+.tp-check{position:absolute;top:8px;right:8px;width:17px;height:17px;border-radius:50%;display:none;align-items:center;justify-content:center;background:var(--org);color:#1a1005;font-size:11px;font-weight:700;line-height:1}
+.tp-card[aria-checked="true"] .tp-check{display:flex}
+.tp-card[data-t="legacy"] .tp-prev{background:#161009}
+.tp-card[data-t="legacy"] .tp-bar{background:#241a12;border-bottom:1px solid #3d2c1e}
+.tp-card[data-t="legacy"] .tp-bar i.tp-dot{background:#ff8a1e}
+.tp-card[data-t="legacy"] .tp-bar i{background:#54402a}
+.tp-card[data-t="legacy"] .tp-panel{background:#241a12;border:1px solid #3d2c1e}
+.tp-card[data-t="legacy"] .tp-side{background:#1c130c;border:1px solid #3d2c1e}
+.tp-card[data-t="legacy"] .tp-panel i{background:#f2e7d5}
+.tp-card[data-t="legacy"] .tp-panel i:nth-of-type(2),.tp-card[data-t="legacy"] .tp-side i{background:#ab9377}
+.tp-card[data-t="legacy"] .tp-side i:nth-of-type(2){width:60%}
+.tp-card[data-t="legacy"] .tp-btn{background:linear-gradient(135deg,#ff8a1e,#ff4d3d)}
+.tp-card[data-t="launcher"] .tp-prev{background:#05070b}
+.tp-card[data-t="launcher"] .tp-bar{background:#0c101a;border-bottom:1px solid #232b3a}
+.tp-card[data-t="launcher"] .tp-bar i.tp-dot{background:#f97316}
+.tp-card[data-t="launcher"] .tp-bar i{background:#2b3548}
+.tp-card[data-t="launcher"] .tp-panel{background:#0c101a;border:1px solid #232b3a}
+.tp-card[data-t="launcher"] .tp-side{background:#0b0f18;border:1px solid #232b3a}
+.tp-card[data-t="launcher"] .tp-panel i{background:#e2e8f0}
+.tp-card[data-t="launcher"] .tp-panel i:nth-of-type(2),.tp-card[data-t="launcher"] .tp-side i{background:#94a3b8}
+.tp-card[data-t="launcher"] .tp-side i:nth-of-type(2){width:60%}
+.tp-card[data-t="launcher"] .tp-btn{background:linear-gradient(135deg,#f97316,#ef4444)}
+@media (max-width:620px){.tp-cards{grid-template-columns:1fr}}
+</style>
+<script>try{if(localStorage.getItem('ultimia-dash-theme')==='launcher')document.documentElement.dataset.theme='launcher';}catch(e){}</script>
+</head>
+<body>
+<div id="boot" class="boot">
+  <div class="boot-card">
+    <img class="boot-mark" src="/assets/img/icon.png" alt="">
+    <div class="boot-word">ULTIMIADASH</div>
+    <div class="boot-tag">EMULATOR WORLD · LIVE</div>
+    <div class="boot-bar"><i id="bootBar"></i></div>
+    <div class="boot-msg" id="bootMsg">Starting dashboard…</div>
+    <div class="boot-err" id="bootErr" hidden>
+      <div class="boot-err-title">Couldn't load the dashboard</div>
+      <div class="boot-err-detail" id="bootErrDetail"></div>
+      <button class="btn start" id="bootRetry"><svg viewBox="0 0 24 24"><path d="M17.65 6.35A8 8 0 1 0 19.7 12h-2.1a6 6 0 1 1-1.7-4.24L13 11h7V4z"/></svg>RETRY</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="hero">
+    <img class="bg" id="heroBg" alt="" style="display:none">
+    <div class="hero-in">
+      <div>
+        <div class="brand">
+          <img class="bicon" src="/assets/img/icon.png" alt="">
+          <div class="wordmark" id="brandName">ULTIMIADASH</div>
+          <div class="sub" id="brandTag">EMULATOR WORLD · LIVE</div>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <span class="note hero-status" id="status">connecting… — live via SSE, no refresh needed</span>
+      <div class="btnrow">
+        <button class="btn start" id="btnStart"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>START</button>
+        <button class="btn stop" id="btnStop"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>STOP</button>
+        <button class="btn restart" id="btnRestart"><svg viewBox="0 0 24 24"><path d="M17.65 6.35A8 8 0 1 0 19.7 12h-2.1a6 6 0 1 1-1.7-4.24L13 11h7V4z"/></svg>RESTART</button>
+      </div>
+    </div>
+  </div>
+</header>
+<nav>
+  <button data-s="overview" class="active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Overview</button>
+  <button data-s="accounts"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Accounts</button>
+  <button data-s="characters"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>Characters</button>
+  <button data-s="items"><svg viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.3 7 12 12 20.7 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>Items</button>
+  <button data-s="quests"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>Quests</button>
+  <button data-s="config"><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>Config</button>
+  <button data-s="logs"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>Logs</button>
+  <button data-s="wall"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Wallpapers</button>
+  <button data-s="credits"><svg viewBox="0 0 24 24"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>Credits</button>
+  <button data-s="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Help</button>
+</nav>
+<main>
+  <section id="overview" class="active">
+    <div class="cards" id="cards"></div>
+    <div class="statusbar">
+      <span class="chip copy" id="chipLogin" title="click to copy"><i class="dot" id="dotLogin"></i>LOGIN<b id="portLogin">:15001</b></span>
+      <span class="chip copy" id="chipGame" title="click to copy"><i class="dot" id="dotGame"></i>GAME<b id="portGame">:10200</b></span>
+      <span class="chip copy" id="chipBind" title="click to copy">BIND<b class="v" id="bindIp">—</b></span>
+      <span class="chip" id="managedChip">SERVER<b class="v">EXTERNAL</b></span>
+      <span class="livetag off" id="liveTag">OFFLINE</span>
+    </div>
+    <div class="cards" id="actCards"></div>
+  </section>
+  <section id="accounts">
+    <div class="char-head">
+      <div><b style="font-family:'Chakra Petch'">ACCOUNTS</b><div class="note" style="margin:0">ultimia accounts — create, reset passwords, manage cash, delete</div></div>
+      <button class="btn start" id="btnNewAcct">+ NEW ACCOUNT</button>
+    </div>
+    <div id="accountsTbl"></div>
+  </section>
+  <section id="characters">
+    <div class="char-head">
+      <div><b style="font-family:'Chakra Petch'">CHARACTER COMMAND</b><div class="note" style="margin:0">edit level / currency / grant items — writes straight to ultimia.db</div></div>
+    </div>
+    <div id="charsTbl"></div>
+  </section>
+  <section id="items">
+    <div class="tbltools">
+      <input id="itemSearch" type="text" placeholder="filter — item name, id, character, account…">
+      <button class="btn tiny" id="itemsExpand">EXPAND ALL</button>
+      <button class="btn tiny" id="itemsCollapse">COLLAPSE</button>
+    </div>
+    <div id="itemsTbl"></div>
+  </section>
+  <section id="quests">
+    <div class="tbltools">
+      <input id="questSearch" type="text" placeholder="filter — episode, character, account…">
+      <button class="btn tiny" id="questsExpand">EXPAND ALL</button>
+      <button class="btn tiny" id="questsCollapse">COLLAPSE</button>
+    </div>
+    <div id="questsTbl"></div>
+  </section>
+  <section id="config">
+    <div class="themepick">
+      <div class="tp-head"><b>APPEARANCE</b><span class="note">colour theme only — layout and fonts never change. Click a look to apply it instantly.</span></div>
+      <div class="tp-cards" role="radiogroup" aria-label="Colour theme">
+        <button class="tp-card" type="button" role="radio" aria-checked="true" data-t="legacy">
+          <span class="tp-prev" aria-hidden="true"><span class="tp-bar"><i class="tp-dot"></i><i></i><i></i></span><span class="tp-body"><span class="tp-panel"><i></i><i></i><b class="tp-btn"></b></span><span class="tp-side"><i></i><i></i></span></span></span>
+          <span class="tp-meta"><b>Ember</b><i>Warm amber on toasted brown — the original Ultimia console glow.</i></span>
+          <span class="tp-check" aria-hidden="true">✓</span>
+        </button>
+        <button class="tp-card" type="button" role="radio" aria-checked="false" data-t="launcher">
+          <span class="tp-prev" aria-hidden="true"><span class="tp-bar"><i class="tp-dot"></i><i></i><i></i></span><span class="tp-body"><span class="tp-panel"><i></i><i></i><b class="tp-btn"></b></span><span class="tp-side"><i></i><i></i></span></span></span>
+          <span class="tp-meta"><b>Midnight</b><i>Cool slate on near-black — the Ultimia Launcher night look.</i></span>
+          <span class="tp-check" aria-hidden="true">✓</span>
+        </button>
+      </div>
+    </div>
+    <div class="cfg" id="cfgForm"></div>
+  </section>
+  <section id="credits">
+    <div class="credits">
+      <div class="panel">
+        <i class="ember e1"></i><i class="ember e2"></i><i class="ember e3"></i>
+        <h2>ULTIMATE SOULWORKER — EMULATOR CONSOLE</h2>
+        <p class="credit-name">AliesterEroan</p>
+        <div class="rule"></div>
+        <p class="dim">design · reverse engineering · emulator tooling</p>
+        <p><a class="gh" href="https://github.com/AliesterEroan" target="_blank" rel="noopener">github.com/AliesterEroan</a></p>
+        <div class="spacer"></div>
+        <p class="dim">Built on <b>ultimia-server</b> — the open-source Rust SoulWorker server emulator.
+        Character art &amp; posters: official SoulWorker fan kit (non-commercial fan use).</p>
+        <p class="dim">Realtime dashboard · Rust + SQLite · no external services.</p>
+      </div>
+      <div class="stage" id="stage"></div>
+    </div>
+  </section>
+  <section id="wall">
+    <div class="char-head" style="justify-content:space-between">
+      <div><b style="font-family:'Chakra Petch'">WALLPAPER VAULT</b><div class="note" style="margin:0">your uploaded wallpapers, grouped by source — click one to feature it in the banner</div></div>
+      <div class="walltools">
+        <span class="wcount" id="wallCount"></span>
+        <span id="wpSelTools" hidden>
+          <button class="btn small" id="wpSelAll">ALL</button>
+          <button class="btn small" id="wpSelNone">NONE</button>
+          <button class="btn small stop" id="wpDel">DELETE</button>
+          <span class="wcount" id="wpSelCount">0</span>
+        </span>
+        <button class="btn small" id="wpManage">MANAGE</button>
+        <button class="btn small" id="wpUrl">FROM URL</button>
+        <button class="btn small start" id="wpUp">+ ADD IMAGE</button>
+        <input type="file" id="wpFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+      </div>
+    </div>
+    <div id="wallGrid"></div>
+  </section>
+  <section id="logs"><pre class="log" id="logView">loading…</pre></section>
+  <section id="help">
+    <div class="char-head">
+      <div><b style="font-family:'Chakra Petch'">FIELD MANUAL</b><div class="note" style="margin:0">how the emulator console works — controls, tabs, and caveats</div></div>
+    </div>
+    <div class="helpgrid">
+      <div class="helpcard">
+        <div class="ht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>SERVER CONTROLS</div>
+        <ul>
+          <li><b>START</b> — spawns ultimia-server.exe from the configured run dir, waits for the login port, then reports ONLINE.</li>
+          <li><b>STOP</b> — kills ultimia, whether the dashboard started it or it was already running.</li>
+          <li><b>RESTART</b> — stop + start in one action. Use after Config or GM changes.</li>
+          <li>The banner chips (LOGIN / GAME / BIND) are live — <b>click any of them to copy</b> the value. Ports come from ultimia.json, never hardcoded.</li>
+        </ul>
+      </div>
+      <div class="helpcard">
+        <div class="ht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>OVERVIEW</div>
+        <ul>
+          <li>Live stat cards for accounts, characters, items, quests, maze clears and uptime — counts update over SSE and uptime ticks every second, no refresh needed.</li>
+          <li>The status strip shows server state (LIVE/OFFLINE), mode (DASHBOARD = spawned by this console, EXTERNAL = started elsewhere) and the login/game/bind addresses (click to copy). Activity cards show the last action and a feed of recent commands.</li>
+        </ul>
+      </div>
+      <div class="helpcard">
+        <div class="ht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>ACCOUNTS</div>
+        <ul>
+          <li><b>+ NEW ACCOUNT</b> — creates a real ultimia login (Argon2id hash, same as in-game registration).</li>
+          <li><b>+CASH</b> — adds cash-shop currency to the account balance.</li>
+          <li><b>PW</b> — resets the login password. <b>REN</b> — renames the account (duplicates rejected; GM list follows the rename).</li>
+          <li><b>GM</b> — toggles the account in ultimia.json <code>gm_accounts</code>. <b>Needs a RESTART</b> before /help works in-game.</li>
+          <li><b>DEL</b> — permanently deletes the account and cascades all characters, items, quests and skills. Double-confirmed.</li>
+        </ul>
+      </div>
+      <div class="helpcard">
+        <div class="ht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>CHARACTERS</div>
+        <ul>
+          <li>Every character with its owning account, class emblem, level, EXP, zenny, outfit.</li>
+          <li><b>LVL / +EXP / +ZEN</b> — set or add level, experience, in-game money.</li>
+          <li><b>+CASH</b> — cash to the owning account. <b>+ITEM</b> — spawn any item by ID (names resolve from the game item table).</li>
+          <li><b>OUTFIT</b> — set the costume/coordinate number.</li>
+          <li><b>Edits are safest while logged out</b> — ultimia keeps live state in memory and may overwrite DB changes on save. Relog the character to see changes for sure.</li>
+        </ul>
+      </div>
+      <div class="helpcard">
+        <div class="ht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.3 7 12 12 20.7 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>ITEMS &amp; QUESTS</div>
+        <ul>
+          <li>Full inventory and quest tables, grouped <b>account → character → rows</b>.</li>
+          <li>Character blocks are collapsible; the search box filters across names, IDs and episodes and auto-expands matches.</li>
+          <li>EXPAND ALL / COLLAPSE reset the grouping quickly.</li>
+        </ul>
+      </div>
+      <div class="helpcard">
+        <div class="ht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>CONFIG, LOGS &amp; CREDITS</div>
+        <ul>
+          <li><b>Config</b> — every ultimia.json setting as a form (rates, ports, starting currency, GM list, maze unlocks). SAVE writes the file; <b>RESTART</b> applies it.</li>
+          <li><b>Logs</b> — live tail of the newest ultimia log file, refreshes every 4s while open.</li>
+          <li><b>Credits</b> — the console's title page; the stage rotates official character art and re-tints to each class's symbol color.</li>
+        </ul>
+      </div>
+      <div class="helpcard">
+        <div class="ht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>PLAYING THE GAME</div>
+        <ul>
+          <li>Launch the client directly — bypass SoulLauncher.exe for local play:</li>
+        </ul>
+        <pre class="helpcmd">cd /d "&lt;your SoulWorker install folder&gt;"<br>SoulWorker.exe "VFunQA:: MultiExecuteClient"</pre>
+        <ul>
+          <li>The client reads General.ini and connects to ultimia automatically. <code>auto_register</code> accepts any ID/password.</li>
+          <li>For friends over a private network: point ultimia's bind/public IP at your ZeroTier/LAN address and open the ports in the firewall.</li>
+        </ul>
+      </div>
+      <div class="helpcard">
+        <div class="ht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>JOINING A FRIEND'S SERVER</div>
+        <ul>
+          <li><b>What to send them:</b> your address + ports — click the <b>BIND</b> chip to copy your IP; the LOGIN/GAME chips show the ports (click them to copy too).</li>
+          <li><b>Over ZeroTier/LAN only</b> — your PC must be reachable: set ultimia's <code>public_ip</code>/<code>bind_ip</code> in Config to your ZeroTier IP and allow the ports through Windows Firewall.</li>
+          <li><b>Their side — easiest:</b> in the launcher pick <b>CUSTOM SERVER</b> and enter <code>YOUR_IP:LOGIN_PORT</code> (the LOGIN chip value), then hit launch. Or add it as a server entry once and reuse it.</li>
+          <li><b>Their side — manual:</b> edit <code>General.ini</code> in the game folder — set <code>IP=YOUR_IP</code> and <code>PORT=LOGIN_PORT</code> — then launch <code>SoulWorker.exe "VFunQA:: MultiExecuteClient"</code> directly. Any ID/password works (<code>auto_register</code>).</li>
+          <li>They do <b>not</b> need SoulLauncher.exe or a VFUN account — ultimia has its own login.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle"></div>
+    <div id="modalFields"></div>
+    <div class="modal-btns">
+      <button id="modalCancel">CANCEL</button>
+      <button class="ok" id="modalOk">CONFIRM</button>
+    </div>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+<script>
+const $ = s => document.querySelector(s);
+let DATA = null, CONFIG = null;
+const ui = { itemQ: '', questQ: '', openItems: new Set(), openQuests: new Set() };
+const esc = s => String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// fetch helper — surfaces backend {error} messages and HTTP failures uniformly
+async function apiFetch(url,opts){
+  const r = await fetch(url,opts);
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok || j.error) throw new Error(j.error||('HTTP '+r.status));
+  return j;
+}
+const apiPost = (url,body,raw) => apiFetch(url,{method:'POST',headers:raw?{}:{'Content-Type':'application/json'},body:raw?body:JSON.stringify(body)});
+// transient notice (replaces alert) — kind: 'ok' | 'err' | 'info'; errors linger longer
+function toast(msg,kind='info',ms){
+  const wrap=$('#toasts'); if(!wrap) return;
+  const el=document.createElement('div');
+  el.className='toast '+kind;
+  el.innerHTML='<span class="tmsg">'+esc(msg)+'</span><span class="tx">✕</span>';
+  const kill=()=>{ el.classList.add('out'); setTimeout(()=>el.remove(),260); };
+  el.onclick=kill;
+  wrap.appendChild(el);
+  setTimeout(kill, ms || (kind==='err'?7000:3800));
+}
+const ic = p => `<svg class="cardic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICONS = {
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
+  package:'<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.3 7 12 12 20.7 7"/><line x1="12" y1="22" x2="12" y2="12"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>',
+  check:'<path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><polyline points="22 4 12 14.5 9 11.5"/>',
+  map:'<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>',
+  history:'<path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/>',
+};
+
+let adminBusy=false;
+async function admin(kind,id,body){
+  if(adminBusy){ toast('Another edit is still running — wait for it to finish.','info'); return; }
+  adminBusy=true;
+  try{
+    const j = await apiPost(`/api/admin/${kind}/${id}`,body);
+    toast(j.note||'Done','ok');
+  }catch(e){
+    const m=e.message||'';
+    toast('Edit failed — '+m+(/locked|busy/i.test(m)?' — STOP the server, then retry.':''),'err');
+  }finally{ adminBusy=false; }
+}
+function openModal(title,fields,onOk){
+  $('#modalTitle').textContent=title;
+  $('#modalFields').innerHTML=fields.map((f,i)=>
+    `<label>${f.label}</label><input data-i="${i}" value="${esc(f.value??'')}" ${f.type==='number'?'type="number"':''}>`).join('');
+  $('#modalBg').classList.add('show');
+  const ok=$('#modalOk'), cancel=$('#modalCancel');
+  ok.disabled=false; cancel.disabled=false; ok.textContent='CONFIRM';
+  ok.onclick=async()=>{
+    const vals=[...document.querySelectorAll('#modalFields input')].map(e=>e.value);
+    ok.disabled=true; cancel.disabled=true; ok.textContent='WORKING…';
+    try{ await onOk(vals); }
+    finally{ $('#modalBg').classList.remove('show'); ok.disabled=false; cancel.disabled=false; ok.textContent='CONFIRM'; }
+  };
+  cancel.onclick=()=>{ if(!ok.disabled) $('#modalBg').classList.remove('show'); };
+  setTimeout(()=>{const i=$('#modalFields input');if(i)i.focus()},50);
+}
+function confirmModal(title,msg,onOk){
+  $('#modalTitle').textContent=title;
+  $('#modalFields').innerHTML=`<div style="color:var(--dim);font-size:12px;line-height:1.55;padding:4px 0">${esc(msg)}</div>`;
+  $('#modalBg').classList.add('show');
+  const ok=$('#modalOk'), cancel=$('#modalCancel');
+  ok.disabled=false; cancel.disabled=false; ok.textContent='DELETE';
+  ok.onclick=async()=>{
+    ok.disabled=true; cancel.disabled=true; ok.textContent='WORKING…';
+    try{ await onOk(); }
+    finally{ $('#modalBg').classList.remove('show'); ok.disabled=false; cancel.disabled=false; ok.textContent='CONFIRM'; }
+  };
+  cancel.onclick=()=>{ if(!ok.disabled) $('#modalBg').classList.remove('show'); };
+}
+function charActions(x){
+  return '<span class="act" data-char="'+x.id+'" data-acct="'+x.account_id+'">'+
+    `<button class="btn small" data-act="char-level" data-key="set" data-msg="Set level (1-80)" data-def="${x.level}">LVL</button>`+
+    `<button class="btn small" data-act="char-exp" data-key="add" data-msg="Add EXP" data-def="1000">+EXP</button>`+
+    `<button class="btn small" data-act="char-zenny" data-key="add" data-msg="Add zenny" data-def="10000">+ZEN</button>`+
+    `<button class="btn small" data-act="account-cash" data-key="add" data-msg="Add cash" data-def="1000">+CASH</button>`+
+    `<button class="btn small" data-act="char-item">+ITEM</button>`+
+    `<button class="btn small" data-act="char-outfit" data-key="set" data-msg="Outfit/coordinate #" data-def="${x.outfit}">OUTFIT</button>`+
+  '</span>';
+}
+function acctActions(a){
+  const isGm = (CONFIG&&CONFIG.gm_accounts||[]).includes(a.name);
+  return '<span class="act acct" data-id="'+a.id+'" data-name="'+esc(a.name)+'">'+
+    `<button class="btn small ${isGm?'gm-on':''}" data-aa="gm">GM</button>`+
+    `<button class="btn small" data-aa="cash" data-def="1000">+CASH</button>`+
+    `<button class="btn small" data-aa="pw">PW</button>`+
+    `<button class="btn small" data-aa="ren">REN</button>`+
+    `<button class="btn small" data-aa="del" style="border-color:#7f1d1d;color:#fca5a5">DEL</button>`+
+  '</span>';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.acct button'); if(!b) return;
+  const id=+b.closest('.acct').dataset.id, aa=b.dataset.aa;
+  const aname=b.closest('.acct').dataset.name||'';
+  if(aa==='gm'){
+    const isGm=(CONFIG&&CONFIG.gm_accounts||[]).includes(aname);
+    admin('account-gm',id,{add:!isGm});
+    return;
+  }
+  if(aa==='cash') openModal('ADD CASH — account '+id,[{label:'Amount',value:b.dataset.def,type:'number'}],
+    v=>{const n=+v[0];if(v[0]!==''&&!isNaN(n))admin('account-cash',id,{add:n})});
+  else if(aa==='pw') openModal('RESET PASSWORD — account '+id,[{label:'New password',value:''}],
+    v=>{if(v[0])admin('account-password',id,{password:v[0]})});
+  else if(aa==='ren') openModal('RENAME — account '+id,[{label:'New account name',value:aname,type:'text'}],
+    v=>{if(v[0]&&v[0]!==aname)admin('account-rename',id,{name:v[0]})});
+  else if(aa==='del') confirmModal('DELETE ACCOUNT — #'+id,
+    'Permanently delete account #'+id+' and ALL its characters, items and quest progress? This cannot be undone.',
+    ()=>admin('account-delete',id,{confirm:'DELETE'}));
+});
+$('#btnNewAcct').onclick=()=>openModal('NEW ACCOUNT',[
+  {label:'Account name (login ID)',value:'',type:'text'},
+  {label:'Password',value:'',type:'text'},
+  {label:'Starting cash',value:'0',type:'number'}],
+  v=>{if(v[0]&&v[1])admin('account-create',0,{name:v[0],password:v[1],cash:+v[2]||0})});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.act button'); if(!b||b.closest('.acct')) return;
+  const act=b.closest('.act');
+  const charId=+act.dataset.char, acctId=+act.dataset.acct;
+  const kind=b.dataset.act;
+  if(kind==='char-item'){
+    openModal('GRANT ITEM — character '+charId,[
+      {label:'Item ID (see docs/items.txt)',value:'',type:'number'},
+      {label:'Count',value:'1',type:'number'}],
+      v=>{const i=+v[0]||0,c=+v[1]||1;if(i)admin('char-item',charId,{item_id:i,count:c})});
+    return;
+  }
+  const target = kind==='account-cash' ? acctId : charId;
+  openModal(b.dataset.msg,[{label:'Value',value:b.dataset.def,type:'number'}],
+    v=>{const n=+v[0];if(v[0]!==''&&!isNaN(n))admin(kind,target,{[b.dataset.key]:n})});
+});
+// ---- activity cards (overview): state + last action + compact feed ----
+const actBuf=[]; let actBusy=false;
+function actLine(msg,cls){actBuf.push({t:new Date().toLocaleTimeString(),msg,cls});if(actBuf.length>12)actBuf.shift();paintAct()}
+function paintAct(){
+  const el=$('#actCards'); if(!el||!DATA)return;
+  const last=actBuf.filter(l=>l.cls==='ok'||l.cls==='err').pop();
+  el.innerHTML = [
+    `<div class="card">${ic(ICONS.history)}<div class="n" style="font-size:13px">${last?esc(last.msg.split('—')[0].trim()):'—'}</div><div class="l">last action${last?' · '+last.t:''}</div></div>`,
+    `<div class="card actfeed">${actBuf.length?actBuf.slice(-4).reverse().map(l=>`<div class="al ${l.cls||''}"><span class="t">${l.t}</span><span>${esc(l.msg)}</span></div>`).join(''):'<div class="empty">no actions yet — START / STOP / RESTART will show here</div>'}</div>`,
+  ].join('');
+}
+async function serverCtl(a){
+  if(actBusy)return;
+  actBusy=true;
+  const btns=['#btnStart','#btnStop','#btnRestart'];
+  btns.forEach(s=>{const b=$(s);if(b)b.disabled=true});
+  const active=$(a==='start'?'#btnStart':a==='stop'?'#btnStop':'#btnRestart');
+  const label=active?active.innerHTML:'';
+  const verb=a==='start'?'STARTING':a==='stop'?'STOPPING':'RESTARTING';
+  const t0=Date.now();
+  const tick=()=>{const s=Math.floor((Date.now()-t0)/1000);
+    if(active)active.textContent=verb+'… '+s+'s';
+    $('#status').textContent=verb.toLowerCase()+'… '+s+'s elapsed';};
+  tick(); const timer=setInterval(tick,1000);
+  actLine('> '+a.toUpperCase()+' requested','cmd'); paintAct();
+  try{
+    const j = await apiPost('/api/server/'+a,{});
+    const part = x => x ? (x.error || x.note || '') : '';
+    const msg = j.note || [part(j.stop),part(j.start)].filter(Boolean).join(' → ') || JSON.stringify(j);
+    const ok = (j.stop? j.stop.ok!==false : true) && (j.start? j.start.ok!==false : j.ok!==false);
+    actLine((ok?'✓ ':'✗ ')+a.toUpperCase()+' — '+msg, ok?'ok':'err');
+    $('#status').textContent = 'server: '+msg;
+    if(!ok) toast(a.toUpperCase()+' failed — '+msg,'err');
+  }catch(e){
+    actLine('✗ '+a.toUpperCase()+' failed — '+e.message,'err');
+    $('#status').textContent='server: '+e.message;
+    toast(a.toUpperCase()+' failed — '+e.message,'err');
+  }
+  clearInterval(timer);
+  if(active)active.innerHTML=label;
+  actBusy=false; paintAct();
+  btns.forEach(s=>{const b=$(s);if(b)b.disabled=false});
+}
+$('#btnStart').onclick=()=>serverCtl('start');
+$('#btnStop').onclick=()=>serverCtl('stop');
+$('#btnRestart').onclick=()=>serverCtl('restart');
+
+function tbl(cols, rows, emptyMsg){
+  if(!rows.length) return '<div class="empty">'+esc(emptyMsg||'no data')+'</div>';
+  return '<table><tr>'+cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+
+    rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>';
+}
+
+// class id -> official SoulWorker class (verified via starter weapon types:
+// 1 sword=Haru, 2 gun=Erwin, 3 scythe=Lily, 4 gauntlet=Jin, 5 guitar=Stella,
+// 6 hammer=Iris, 7 single-edge=Chii, 8 stinger=Ephnel, 9 rifle=Nabi, 10 scissors=Dhana)
+const CLASSES={1:['haru','HARU'],2:['erwin','ERWIN'],3:['lily','LILY'],4:['jin','JIN'],5:['stella','STELLA'],6:['iris','IRIS'],7:['chii','CHII'],8:['ephnel','EPHNEL'],9:['nabi','NABI'],10:['dhana','DHANA']};
+function classCell(c){
+  const m=CLASSES[c];
+  if(!m) return '<span class="tag">'+c+'</span>';
+  const img = m[0]==='nabi' ? 'emblems/emblem_nabi.png' : (m[0]==='dhana' ? 'dhana.webp' : 'emblems/emblem_'+m[0]+'.png');
+  return `<span class="cls"><img src="/assets/img/${img}" title="${m[1]}-class"><span class="cname">${m[1]}</span></span>`;
+}
+function fmtUptime(sec){
+  const s=Math.max(0,Math.floor(sec)), p=n=>String(n).padStart(2,'0');
+  const h=Math.floor(s/3600), m=Math.floor(s%3600/60);
+  return (h?p(h)+':':'')+p(m)+':'+p(s%60);
+}
+// ticks locally off the SSE-provided online_since — no extra polling
+function tickUptime(){
+  const el=$('#uptimeVal'); if(!el)return;
+  const since=DATA&&DATA.status&&DATA.status.online_since;
+  el.textContent = since ? fmtUptime(Date.now()/1000-since) : '—';
+  el.title = since ? 'online since '+new Date(since*1000).toLocaleString() : 'server offline';
+}
+setInterval(tickUptime,1000);
+function render(){
+  if(!DATA) return;
+  const c = DATA.snapshot.counts||{};
+  $('#cards').innerHTML = [
+    ['Accounts', c.account??0,'users'], ['Characters', c.character??0,'user'], ['Items', c.item??0,'package'],
+    ['Active quests', c.quest??0,'target'], ['Quests done', c.quest_done??0,'check'], ['Maze clears', c.maze_clear??0,'map'],
+  ].map(([l,n,k])=>`<div class="card">${ic(ICONS[k])}<div class="n">${n}</div><div class="l">${l}</div></div>`).join('')
+    + `<div class="card">${ic(ICONS.history)}<div class="n" id="uptimeVal" style="font-size:24px">—</div><div class="l">Uptime</div></div>`;
+  tickUptime();
+
+  $('#accountsTbl').innerHTML = tbl(['ID','Name','Cash','Created','Actions'],
+    (DATA.snapshot.accounts||[]).map(a=>[a.id,'<b>'+esc(a.name)+'</b>','<span class="lv">'+Number(a.cash).toLocaleString()+'</span>',new Date(a.created_at*1000).toLocaleString(),acctActions(a)]),
+    'No accounts yet — click + NEW ACCOUNT to create a login.');
+
+  $('#charsTbl').innerHTML = tbl(['ID','Account','Slot','Name','Class','Level','EXP','Zenny','Outfit','Actions'],
+    (DATA.snapshot.characters||[]).map(x=>[x.id,'<span class="tag">'+esc(x.account||'?')+'</span>','#'+x.slot,'<b>'+esc(x.name)+'</b>',classCell(x.class),'<span class="lv">'+(x.level??0)+'</span>',(x.exp??0).toLocaleString(),(x.zenny??0).toLocaleString(),'#'+(x.outfit??0),charActions(x)]),
+    'No characters yet — they appear here once you create one in-game.');
+
+  const items = DATA.snapshot.items||[];
+  const chars = DATA.snapshot.characters||[];
+  const accts = DATA.snapshot.accounts||[];
+  const byChar = {};
+  items.forEach(i=>{(byChar[i.character_id]=byChar[i.character_id]||[]).push(i)});
+  const charsByAcct = {};
+  chars.forEach(c=>{(charsByAcct[c.account_id]=charsByAcct[c.account_id]||[]).push(c)});
+  const charIds = new Set(chars.map(c=>c.id));
+  const iq = ui.itemQ;
+  function itemCell(i){return '<span class="tag">'+i.item_id+'</span>'+(i.name?' <span class="dim" style="font-size:11px">'+esc(i.name)+'</span>':'')}
+  function itemHay(i,ch,a){return (a.name+' '+ch.name+' '+i.item_id+' '+(i.name||'')+' '+i.storage+' '+i.slot+' '+i.count).toLowerCase()}
+  function charItemBlock(ch,a){
+    const all = byChar[ch.id]||[];
+    const its = iq ? all.filter(i=>itemHay(i,ch,a).includes(iq)) : all;
+    if(iq && !its.length) return '';
+    const open = !!iq || ui.openItems.has(ch.id);
+    return `<div class="cblock${open?' open':''}" data-cid="${ch.id}"><div class="chead"><span class="tw"></span><span class="cname">${esc(ch.name)}</span>${classCell(ch.class)}<span class="cmeta">lv ${ch.level} · slot #${ch.slot}</span><span class="ccount tag">${its.length} item${its.length===1?'':'s'}</span></div><div class="cbody">`+
+      (its.length? tbl(['Storage','Slot','Item','Count'], its.map(i=>[i.storage,'#'+i.slot,itemCell(i),i.count])) : '<div class="empty" style="padding:10px">no items</div>')+'</div></div>';
+  }
+  let ihtml='';
+  for(const a of accts){
+    const cs = (charsByAcct[a.id]||[]).map(c=>charItemBlock(c,a)).filter(Boolean);
+    if(iq && !cs.length) continue;
+    const total = cs.length ? (DATA.snapshot.items||[]).filter(i=>charsByAcct[a.id].some(c=>c.id===i.character_id)).length : 0;
+    ihtml += `<div class="grp"><div class="ghead"><span class="aname">${esc(a.name)}</span><span class="tag">cash ${Number(a.cash).toLocaleString()}</span><span class="asub">${(charsByAcct[a.id]||[]).length} character${(charsByAcct[a.id]||[]).length===1?'':'s'} · ${total} item${total===1?'':'s'}</span></div>`+
+      cs.join('')+'</div>';
+  }
+  const orphans = chars.filter(c=>!accts.some(a=>a.id===c.account_id));
+  const oc = orphans.map(c=>charItemBlock(c,{name:'?'})).filter(Boolean);
+  if(oc.length) ihtml += `<div class="grp"><div class="ghead"><span class="aname">UNKNOWN ACCOUNTS</span><span class="asub">${oc.length} character${oc.length===1?'':'s'}</span></div>`+oc.join('')+'</div>';
+  const unAll = items.filter(i=>!charIds.has(i.character_id));
+  const unItems = iq ? unAll.filter(i=>('unassigned '+i.item_id+' '+(i.name||'')+' '+i.storage+' '+i.slot+' '+i.count).toLowerCase().includes(iq)) : unAll;
+  if(unItems.length) ihtml += `<div class="grp"><div class="ghead"><span class="aname">UNASSIGNED</span><span class="asub">${unItems.length} item${unItems.length===1?'':'s'}</span></div><div class="cblock">`+
+    tbl(['Storage','Slot','Item','Count'], unItems.map(i=>[i.storage,'#'+i.slot,itemCell(i),i.count]))+'</div></div>';
+  $('#itemsTbl').innerHTML = ihtml || `<div class="empty">${iq?'No matches — try a different name, ID or account.':'No items yet — grant one from Characters (+ITEM) or earn them in-game.'}</div>`;
+
+  const quests = DATA.snapshot.quests||[];
+  const qd = DATA.snapshot.quest_done||[];
+  const doneByChar = {};
+  qd.forEach(d=>{(doneByChar[d.character_id]=doneByChar[d.character_id]||[]).push(d)});
+  const questsByChar = {};
+  quests.forEach(x=>{(questsByChar[x.character_id]=questsByChar[x.character_id]||[]).push(x)});
+  const qAccts = DATA.snapshot.accounts||[];
+  const qChars = DATA.snapshot.characters||[];
+  const qCharsByAcct = {};
+  qChars.forEach(c=>{(qCharsByAcct[c.account_id]=qCharsByAcct[c.account_id]||[]).push(c)});
+  const qq = ui.questQ;
+  function questHay(x,ch,a){return (a.name+' '+ch.name+' '+x.episode+' '+(x.is_failed?'failed':'active')+(x.is_helper?' helper':'')+' '+(x.steps||'')).toLowerCase()}
+  function questCharBlock(ch,a){
+    const qsAll = questsByChar[ch.id]||[];
+    const doneAll = doneByChar[ch.id]||[];
+    const qs = qq ? qsAll.filter(x=>questHay(x,ch,a).includes(qq)) : qsAll;
+    const dn = qq ? doneAll.filter(d=>((a.name+' '+ch.name+' '+d.episode+' done').toLowerCase()).includes(qq)) : doneAll;
+    if(qq && !qs.length && !dn.length) return '';
+    const open = !!qq || ui.openQuests.has(ch.id);
+    return `<div class="cblock${open?' open':''}" data-cid="${ch.id}"><div class="chead"><span class="tw"></span><span class="cname">${esc(ch.name)}</span>${classCell(ch.class)}<span class="cmeta">lv ${ch.level}</span><span class="ccount tag">${qs.length} active · ${dn.length} done</span></div><div class="cbody">`+
+      (qs.length? tbl(['Episode','Helper','Steps','State'], qs.map(x=>['<span class="tag">'+esc(x.episode)+'</span>',x.is_helper?'yes':'',esc(x.steps||''),'<span class="tag">'+(x.is_failed?'FAILED':'active')+'</span>'])) : '<div class="empty" style="padding:10px">no active quests</div>')+'</div></div>';
+  }
+  let qhtml='';
+  for(const a of qAccts){
+    const cs = (qCharsByAcct[a.id]||[]).map(c=>questCharBlock(c,a)).filter(Boolean);
+    if(qq && !cs.length) continue;
+    qhtml += `<div class="grp"><div class="ghead"><span class="aname">${esc(a.name)}</span><span class="asub">${(qCharsByAcct[a.id]||[]).length} character${(qCharsByAcct[a.id]||[]).length===1?'':'s'}</span></div>`+
+      cs.join('')+'</div>';
+  }
+  const qOrphans = qChars.filter(c=>!qAccts.some(a=>a.id===c.account_id));
+  const qo = qOrphans.map(c=>questCharBlock(c,{name:'?'})).filter(Boolean);
+  if(qo.length) qhtml += `<div class="grp"><div class="ghead"><span class="aname">UNKNOWN ACCOUNTS</span></div>`+qo.join('')+'</div>';
+  $('#questsTbl').innerHTML = qhtml || `<div class="empty">${qq?'No matches — try a different episode, character or account.':'No quest data yet — quests appear as characters progress in-game.'}</div>`;
+
+  if(CONFIG && !CONFIG._error && !$('#cfgForm').children.length) buildCfg(CONFIG);
+  paintAct();
+}
+
+// friendly labels for ultimia.json keys — raw key stays visible as a subtitle
+const CFG_META={
+  allow_launcher_token:['Allow Launcher Token','accept VFUN launcher hand-off tokens'],
+  auto_register:['Auto Register','create an account on first login with any password'],
+  bind_ip:['Bind IP','address ultimia listens on — auto picks the LAN IP'],
+  brand_name:['Brand Name','big title in the dashboard banner'],
+  brand_tag:['Brand Tagline','small line under the banner title'],
+  db_path:['Database Path','SQLite file ultimia reads/writes'],
+  exp_rate:['EXP Rate','experience multiplier for all gains'],
+  game_port:['Game Port','world/game server port (clients connect after login)'],
+  gm_accounts:['GM Accounts','comma-separated names allowed to use /help commands — needs RESTART'],
+  log_dir:['Log Directory','where ultimia writes its .log files'],
+  login_port:['Login Port','login server port — the address friends connect to'],
+  max_login_failures:['Max Login Failures','attempts before a login is rejected'],
+  maze_level_gate:['Maze Level Gate','block maze entries below the required level'],
+  public_ip:['Public IP','address clients are told to use — set to your ZeroTier/LAN IP for friends'],
+  server_id:['Server ID','numeric server identifier'],
+  server_name:['Server Name','name shown in the in-game server list'],
+  session_ttl_secs:['Session TTL (seconds)','how long a login session stays valid'],
+  start_cash:['Starting Cash','cash balance for brand-new accounts'],
+  start_zenny:['Starting Zenny','in-game money for brand-new characters'],
+  tutorial_start:['Tutorial Start','send new characters into the tutorial flow'],
+  unlimited_cash:['Unlimited Cash','cash balance never decreases'],
+  unlock_all_mazes:['Unlock All Mazes','open every maze regardless of progress'],
+  vfun_port:['VFUN Port','VFUN-related listener port (0 = disabled)'],
+};
+function applyBrand(){
+  if(!CONFIG) return;
+  $('#brandName').textContent = CONFIG.brand_name || 'ULTIMIADASH';
+  $('#brandTag').textContent = CONFIG.brand_tag || 'EMULATOR WORLD · LIVE';
+}
+// config groups — order + section titles; keys not listed land in OTHER
+const CFG_GROUPS=[
+  ['SERVER',['login_port','game_port','bind_ip','public_ip','server_id','server_name','vfun_port']],
+  ['PLAYER DEFAULTS',['start_cash','start_zenny','exp_rate','unlimited_cash','tutorial_start']],
+  ['WORLD',['unlock_all_mazes','maze_level_gate']],
+  ['ACCOUNTS & SECURITY',['auto_register','allow_launcher_token','max_login_failures','gm_accounts','session_ttl_secs']],
+  ['BRANDING',['brand_name','brand_tag']],
+  ['FILES',['db_path','log_dir']],
+];
+function cfgRow(k,v){
+  const meta = CFG_META[k];
+  let inp;
+  if(Array.isArray(v)) inp = `<input data-k="${k}" value="${esc(v.join(','))}">`;
+  else if(typeof v==='boolean') inp = `<input data-k="${k}" type="checkbox" ${v?'checked':''}>`;
+  else if(typeof v==='number') inp = `<input data-k="${k}" type="number" value="${v}">`;
+  else inp = `<input data-k="${k}" value="${esc(v)}">`;
+  const label = meta ? `${esc(meta[0])}<div class="ckey">${esc(k)}</div><div class="chint">${esc(meta[1])}</div>` : esc(k);
+  return `<label>${label}</label><div>${inp}</div>`;
+}
+function buildCfg(c){
+  const f = $('#cfgForm');
+  const used = new Set();
+  let html = '';
+  for(const [title,keys] of CFG_GROUPS){
+    const rows = keys.filter(k=>k in c && !k.startsWith('_')).map(k=>{used.add(k);return cfgRow(k,c[k])});
+    if(rows.length) html += `<div class="cfgroup">${title}</div>`+rows.join('');
+  }
+  const rest = Object.keys(c).filter(k=>!k.startsWith('_')&&!used.has(k));
+  if(rest.length) html += `<div class="cfgroup">OTHER</div>`+rest.map(k=>cfgRow(k,c[k])).join('');
+  f.innerHTML = html + '<button id="cfgSave">SAVE CONFIG (needs RESTART)</button><div class="note" id="cfgNote">Config edits apply on ultimia restart — use RESTART above.</div>';
+  $('#cfgSave').onclick = async ()=>{
+    const out = {};
+    document.querySelectorAll('#cfgForm [data-k]').forEach(el=>{
+      const k = el.dataset.k;
+      out[k] = el.type==='checkbox' ? el.checked :
+              (Array.isArray(CONFIG[k]) ? el.value.split(',').map(s=>s.trim()).filter(Boolean) :
+               (typeof CONFIG[k]==='number' ? Number(el.value) : el.value));
+    });
+    try{
+      const j = await apiPost('/api/config',out);
+      $('#cfgNote').textContent = j.note || 'saved';
+      CONFIG = out; applyBrand();
+    }catch(e){ $('#cfgNote').textContent = 'save failed — '+e.message; }
+  };
+}
+
+async function loadConfig(){
+  const f=$('#cfgForm');
+  if(f && !CONFIG) f.innerHTML='<div class="note">loading config…</div>';
+  try{
+    CONFIG = await apiFetch('/api/config');
+    buildCfg(CONFIG); applyBrand();
+  }catch(e){
+    CONFIG={_error:e.message};
+    const note=$('#cfgNote');
+    if(note) note.textContent='config failed to load — '+e.message;
+    else if(f) f.innerHTML='<div class="note">config failed to load — '+esc(e.message)+'</div>';
+  }
+}
+async function loadLogs(){
+  $('#logView').textContent='loading…';
+  try{
+    const l = await apiFetch('/api/logs');
+    $('#logView').textContent = l.join('\n')||'(empty)';
+    $('#logView').scrollTop=1e9;
+  }catch(e){ $('#logView').textContent='logs failed to load — '+e.message; }
+}
+
+document.querySelectorAll('nav button[data-s]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('main section').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); $('#'+b.dataset.s).classList.add('active');
+  if(b.dataset.s==='config' && !CONFIG) loadConfig();
+  if(b.dataset.s==='logs') loadLogs();
+});
+
+// Colour theme: Ember (warm) ↔ Midnight (cool). Persisted; layout unchanged.
+const THEME_KEY='ultimia-dash-theme';
+function applyTheme(t){
+  document.documentElement.dataset.theme=t==='launcher'?'launcher':'legacy';
+  document.querySelectorAll('.tp-card').forEach(c=>c.setAttribute('aria-checked',c.dataset.t===t?'true':'false'));
+}
+let theme='legacy';try{theme=localStorage.getItem(THEME_KEY)==='launcher'?'launcher':'legacy';}catch(e){}
+applyTheme(theme);
+const tpCards=[...document.querySelectorAll('.tp-card')];
+tpCards.forEach(c=>c.onclick=()=>{theme=c.dataset.t;try{localStorage.setItem(THEME_KEY,theme);}catch(e){}applyTheme(theme);});
+document.querySelector('.tp-cards').addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  e.preventDefault();
+  const i=tpCards.findIndex(c=>c.getAttribute('aria-checked')==='true');
+  const n=tpCards[(i+(e.key==='ArrowRight'?1:tpCards.length-1))%tpCards.length];
+  n.focus(); n.click();
+});
+
+function applyStatus(st){
+  const p = st.ports||{};
+  $('#dotLogin').className='dot'+(p.login?' on':'');
+  $('#dotGame').className='dot'+(p.game?' on':'');
+  $('#portLogin').textContent=':'+(st.login_port||15001);
+  $('#portGame').textContent=':'+(st.game_port||10200);
+  $('#bindIp').textContent = st.ip||'—';
+  $('#chipLogin').dataset.copy = st.login_port||15001;
+  $('#chipGame').dataset.copy = st.game_port||10200;
+  $('#chipBind').dataset.copy = st.ip||'';
+  $('#managedChip').innerHTML = 'SERVER<b class="v">'+(st.managed?'DASHBOARD':'EXTERNAL')+'</b>';
+  const online = !!(p.login&&p.game);
+  const lt=$('#liveTag'); if(lt){ lt.textContent = online?'LIVE':'OFFLINE'; lt.classList.toggle('off', !online); }
+  $('#status').textContent = online?'server online — all data live':'server offline — press START to bring it up';
+}
+document.querySelectorAll('.chip.copy').forEach(ch=>ch.onclick=async()=>{
+  const v = ch.dataset.copy; if(!v) return;
+  try{ await navigator.clipboard.writeText(v); }
+  catch(e){ const t=document.createElement('textarea'); t.value=v; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  ch.classList.add('copied'); setTimeout(()=>ch.classList.remove('copied'),700);
+});
+// initial load behind a splash screen — progressive stages, bounded retries, explicit error state
+const BOOT_MAX = 15;
+let bootTries = 0;
+function bootStage(pct,msg){
+  const bar=$('#bootBar'), m=$('#bootMsg');
+  if(bar) bar.style.width=pct+'%';
+  if(m) m.textContent=msg;
+}
+function bootFail(detail){
+  const bar=$('.boot-bar'), m=$('#bootMsg'), err=$('#bootErr');
+  if(bar) bar.style.display='none';
+  if(m) m.style.display='none';
+  if(err){ err.hidden=false; $('#bootErrDetail').textContent=detail||'The dashboard did not respond.'; }
+}
+function bootDone(){
+  const b=$('#boot'); if(!b) return;
+  b.classList.add('gone');
+  setTimeout(()=>{ b.style.display='none'; },550);
+}
+async function boot(){
+  bootTries++;
+  const err=$('#bootErr'); if(err) err.hidden=true;
+  const bar=$('.boot-bar'), m=$('#bootMsg');
+  if(bar) bar.style.display='';
+  if(m) m.style.display='';
+  try{
+    bootStage(15,'Connecting to dashboard…');
+    const snap = await apiFetch('/api/snapshot');
+    bootStage(45,'Loading world data…');
+    const st = await apiFetch('/api/status');
+    bootStage(75,'Applying server status…');
+    DATA = { snapshot: snap, status: st };
+    applyStatus(st);
+    render();
+    bootStage(90,'Loading fonts…');
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    bootStage(100,'Ready');
+    startEvents();
+    bootDone();
+  }catch(e){
+    if(bootTries < BOOT_MAX){
+      bootStage(8,'Dashboard not ready — retrying ('+bootTries+'/'+BOOT_MAX+')…');
+      setTimeout(boot,1500);
+    }else{
+      bootFail(e.message);
+    }
+  }
+}
+$('#bootRetry').onclick=()=>{ bootTries=0; boot(); };
+boot();
+// live updates only start once the initial load has succeeded
+let es=null;
+function startEvents(){
+  if(es) return;
+  es=new EventSource('/events');
+  es.onmessage = ev=>{
+    const d = JSON.parse(ev.data);
+    DATA = d;
+    applyStatus(d.status);
+    render();
+  };
+  es.onerror = ()=>{ $('#status').textContent='dashboard reconnecting…'; };
+}
+// hero banner rotates through the vault's own wallpapers (custom uploads only — no bundled art)
+let HERO_IDX=0;
+setInterval(()=>{
+  if(!CUSTOM_WALLS.length)return;
+  HERO_IDX=(HERO_IDX+1)%CUSTOM_WALLS.length;
+  const el=$('#heroBg');
+  el.style.opacity=0;
+  setTimeout(()=>{el.src='/userwall/'+encodeURIComponent(CUSTOM_WALLS[HERO_IDX]);el.style.opacity=1},600);
+},6000);
+// wallpaper vault — grouped by resolution, collapsible; click to feature in the hero banner
+let CUSTOM_WALLS=[], CUST_DIMS={}, WALL_MEASURED=new Set();
+function measureCustom(n){
+  if(WALL_MEASURED.has(n)||CUST_DIMS[n])return; WALL_MEASURED.add(n);
+  const im=new Image();
+  im.onload=()=>{ CUST_DIMS[n]={w:im.naturalWidth,h:im.naturalHeight}; renderWall(); };
+  im.src='/userwall/'+encodeURIComponent(n);
+}
+function wallItems(){
+  const cus = CUSTOM_WALLS.map(n=>{
+    measureCustom(n);
+    const d=CUST_DIMS[n]||{w:0,h:0};
+    return {key:'c:'+n,thumb:`/userwall/${encodeURIComponent(n)}`,hero:`/userwall/${encodeURIComponent(n)}`,cap:n+' · CUSTOM',w:d.w,h:d.h,cust:true};
+  });
+  return cus;
+}
+let wallSel=new Set(), wallMode=false, WALL_KEYS=[];
+function updSelCount(){ const e=$('#wpSelCount'); if(e)e.textContent=wallSel.size+' selected'; }
+function renderWall(){
+  const g=$('#wallGrid'); if(!g)return;
+  const items=wallItems();
+  WALL_KEYS=items.map(i=>i.key);
+  const groups={};
+  items.forEach(it=>{const k=it.cust?'USER ADDED':'ORIGINAL';(groups[k]=groups[k]||[]).push(it)});
+  const keys=Object.keys(groups).sort();
+  $('#wallCount').textContent = `${items.length} wallpapers`;
+  let first=true;
+  g.innerHTML = keys.map(k=>{
+    const res=[...new Set(groups[k].map(i=>i.w?i.w+' × '+i.h:''))].filter(Boolean).join(', ');
+    return `<details class="wpgroup"${first?' open':''}><summary><span>${esc(k)}</span><span class="wpres">${groups[k].length} file${groups[k].length===1?'':'s'}</span><span class="wptag">${esc(res||'—')}</span></summary><div class="wpbody"><div class="wallgrid">`+
+      groups[k].map(it=>{const cls=[it.cust&&'cust',wallSel.has(it.key)&&'sel'].filter(Boolean).join(' ');return `<figure${cls?' class="'+cls+'"':''} data-key="${it.key}" data-hero="${it.hero}"><img src="${it.thumb}" loading="lazy" alt=""><figcaption>${esc(it.cap)}</figcaption></figure>`}).join('')+
+      `</div></div></details>`;
+    first=false;
+  }).join('');
+  g.classList.toggle('managing',wallMode);
+}
+async function loadCustomWalls(){
+  try{
+    CUSTOM_WALLS=await apiFetch('/api/wallpapers'); renderWall();
+    const el=$('#heroBg');
+    if(CUSTOM_WALLS.length && !el.getAttribute('src')){
+      el.src='/userwall/'+encodeURIComponent(CUSTOM_WALLS[0]); el.style.display=''; el.style.opacity=1;
+    }
+  }
+  catch(e){ toast('Could not load your uploaded wallpapers — '+e.message,'err'); }
+}
+renderWall(); loadCustomWalls();
+document.addEventListener('click',e=>{
+  const g=$('#wallGrid'); if(!g)return;
+  const f=e.target.closest('figure'); if(!f)return;
+  if(wallMode){
+    const k=f.dataset.key;
+    wallSel.has(k)?wallSel.delete(k):wallSel.add(k);
+    f.classList.toggle('sel'); updSelCount(); return;
+  }
+  const el=$('#heroBg'); el.src=f.dataset.hero; el.style.display=''; el.style.opacity=1;
+  g.querySelectorAll('figure.on').forEach(x=>x.classList.remove('on'));
+  f.classList.add('on');
+});
+// manage mode — select / delete wallpapers
+$('#wpManage').onclick=()=>{
+  wallMode=!wallMode; wallSel.clear();
+  $('#wpManage').textContent=wallMode?'DONE':'MANAGE';
+  $('#wpSelTools').hidden=!wallMode;
+  renderWall(); updSelCount();
+};
+$('#wpSelAll').onclick=()=>{ wallSel=new Set(WALL_KEYS); renderWall(); updSelCount(); };
+$('#wpSelNone').onclick=()=>{ wallSel.clear(); renderWall(); updSelCount(); };
+let wpBusy=false;
+$('#wpDel').onclick=()=>{
+  if(wpBusy||!wallSel.size)return;
+  confirmModal('DELETE WALLPAPERS',
+    'Delete '+wallSel.size+' wallpaper'+(wallSel.size>1?'s':'')+'? This cannot be undone.',
+    async()=>{
+  wpBusy=true;
+  const delBtn=$('#wpDel'), delLabel=delBtn.textContent;
+  delBtn.disabled=true; delBtn.textContent='DELETING…';
+  const keys=[...wallSel], okKeys=[], failed=[];
+  for(const k of keys){
+    try{ await apiPost('/api/wallpaper/delete',{name:k.slice(2)}); okKeys.push(k); }
+    catch(e){ failed.push(k.slice(2)+' ('+e.message+')'); }
+  }
+  for(const k of okKeys){ const n=k.slice(2); delete CUST_DIMS[n]; WALL_MEASURED.delete(n); }
+  CUSTOM_WALLS=CUSTOM_WALLS.filter(n=>!okKeys.includes('c:'+n));
+  wallSel.clear(); renderWall(); updSelCount();
+  delBtn.disabled=false; delBtn.textContent=delLabel; wpBusy=false;
+  if(failed.length) toast('Could not delete '+failed.length+' — '+failed.join(', '),'err');
+  else toast(okKeys.length+' wallpaper'+(okKeys.length>1?'s':'')+' deleted','ok');
+    });
+};
+// add wallpaper — file upload or fetch-by-URL (client-side, then upload bytes)
+$('#wpUp').onclick=()=>$('#wpFile').click();
+$('#wpFile').addEventListener('change',async e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f)return;
+  toast('Uploading '+f.name+'…','info',2500);
+  try{
+    await apiPost('/api/wallpaper?name='+encodeURIComponent(f.name),f,true);
+    toast('Wallpaper added — it\'s in the vault','ok');
+    loadCustomWalls();
+  }catch(err){ toast('Upload failed — '+err.message,'err'); }
+});
+$('#wpUrl').onclick=()=>openModal('ADD WALLPAPER — image URL',[
+  {label:'Direct image link (png/jpg/webp/gif)',value:'',type:'text'}],
+  async v=>{
+    const url=(v[0]||'').trim(); if(!url)return;
+    toast('Fetching image…','info',4000);
+    try{
+      const r=await fetch(url); if(!r.ok) throw new Error('source returned HTTP '+r.status);
+      const b=await r.blob();
+      if(!b.size) throw new Error('empty response');
+      const nm=(url.split('/').pop().split('?')[0])||'wallpaper.jpg';
+      try{
+        await apiPost('/api/wallpaper?name='+encodeURIComponent(nm),b,true);
+        toast('Wallpaper added — it\'s in the vault','ok');
+        loadCustomWalls();
+      }catch(err){ toast('Downloaded but upload failed — '+err.message,'err'); }
+    }catch(err){ toast('Could not fetch that URL — '+err.message+' (download the image and use + ADD IMAGE instead)','err',9000); }
+  });
+// credits stage — rotating official chibi art
+const SD=['chii1','chii2','ephnel1','erwin1','erwin2','haru1','haru2','iris1','iris2','jin1','jin2','lily1','lily2','nabi1','stella1','stella2'];
+const SDNAME={chii:'CHII',ephnel:'EPHNEL',erwin:'ERWIN',haru:'HARU',iris:'IRIS',jin:'JIN',lily:'LILY',nabi:'NABI',stella:'STELLA'};
+// official SoulWorker class symbol colors (상징색, per character wiki data)
+const SDCOL={chii:'#e11d48',ephnel:'#22c55e',erwin:'#58a6ff',haru:'#ff8a1e',iris:'#ff4d5e',jin:'#ffd24d',lily:'#d946ef',nabi:'#2dd4bf',stella:'#8b5cf6',dhana:'#3b5bdb'};
+function sdKey(f){return f.replace(/\d+$/,'')}
+(function(){
+  const st=$('#stage'); if(!st) return;
+  st.innerHTML='<div class="halo"></div><div class="orb"></div>'+SD.map((f,i)=>`<img src="/assets/img/sd/${f}.png" class="${i===0?'on':''}" data-n="${SDNAME[sdKey(f)]}">`).join('')+'<div class="who"></div>';
+  const imgs=[...st.querySelectorAll('img')], who=st.querySelector('.who');
+  let si=0;
+  function apply(){const k=sdKey(SD[si]),c=SDCOL[k]||'#ff8a1e';st.style.setProperty('--cls',c);who.textContent=SDNAME[k];const cr=document.querySelector('.credits');if(cr)cr.style.setProperty('--cls',c);}
+  apply();
+  setInterval(()=>{
+    imgs[si].classList.remove('on'); si=(si+1)%imgs.length; imgs[si].classList.add('on'); apply();
+  },4000);
+})();
+// items/quests group tools — collapse toggles + live filter
+$('#itemSearch').addEventListener('input',e=>{ui.itemQ=e.target.value.trim().toLowerCase();render()});
+$('#questSearch').addEventListener('input',e=>{ui.questQ=e.target.value.trim().toLowerCase();render()});
+$('#itemsTbl').addEventListener('click',e=>{const h=e.target.closest('.cblock .chead');if(!h)return;const k=+h.parentElement.dataset.cid;ui.openItems.has(k)?ui.openItems.delete(k):ui.openItems.add(k);render()});
+$('#questsTbl').addEventListener('click',e=>{const h=e.target.closest('.cblock .chead');if(!h)return;const k=+h.parentElement.dataset.cid;ui.openQuests.has(k)?ui.openQuests.delete(k):ui.openQuests.add(k);render()});
+$('#itemsExpand').onclick=()=>{(DATA?.snapshot.characters||[]).forEach(c=>ui.openItems.add(c.id));render()};
+$('#itemsCollapse').onclick=()=>{ui.openItems.clear();render()};
+$('#questsExpand').onclick=()=>{(DATA?.snapshot.characters||[]).forEach(c=>ui.openQuests.add(c.id));render()};
+$('#questsCollapse').onclick=()=>{ui.openQuests.clear();render()};
+loadConfig();
+setInterval(()=>{ if($('#logs').classList.contains('active')) loadLogs(); }, 4000);
+</script>
+</body>
+</html>

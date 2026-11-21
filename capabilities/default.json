@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "ultimia dashboard window permissions",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}
